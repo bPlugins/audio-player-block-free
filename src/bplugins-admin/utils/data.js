@@ -1,4 +1,5 @@
 import React from 'react';
+import { __, sprintf } from '@wordpress/i18n';
 import { gutenbergTabIcon, shortcodeTabIcon, elementorTabIcon } from "./icons";
 
 const slug = 'audio-player-block';
@@ -236,3 +237,56 @@ export const welcomeInfo = (adminUrl) => ({
 		'Complete Player UI Customization'
 	]
 })
+
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (BPMP\Deal).
+export const dealPageInfo = (info) => {
+	const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+	const { media, freemius } = dashboardInfo({ version });
+	const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+	const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+	return {
+		name: 'Audio Player Block',
+		version,
+		media,
+		freemius,
+		deal: {
+			endTime,
+			discount,
+			upTo,
+			coupon,
+			label: __('Black Friday · Cyber Monday', 'audio-player-block'),
+			licenses: [1, 3, null],
+			featured: 3,
+			hero: {
+				description: __('You are on the free version. Upgrade at our lowest price of the year and unlock 5 player themes, the waveform, playback speed, audio download and more.', 'audio-player-block')
+			},
+			spotlight: {
+				licenses: 1,
+				cycle: 'lifetime',
+				items: [
+					{ title: __('5 Customizable Player Themes', 'audio-player-block'), description: __('Pick a ready-made look and change its colors, borders and radius', 'audio-player-block') },
+					{ title: __('Audio Waveform', 'audio-player-block'), description: __('Show a waveform with your own base and light colors', 'audio-player-block') },
+					{ title: __('Playback Speed', 'audio-player-block'), description: __('Let listeners play faster or slower', 'audio-player-block') },
+					{ title: __('Audio Download', 'audio-player-block'), description: __('A button to download the audio file from the player', 'audio-player-block') },
+					{ title: __('Autoplay Next Audio', 'audio-player-block'), description: __('Move on to the next track by itself, with Prev and Next buttons', 'audio-player-block') },
+					{ title: __('Forward & Backward Buttons', 'audio-player-block'), description: __('Skip ahead or back inside a long track', 'audio-player-block') }
+				]
+			},
+			secondaryBtn: {
+				label: __('View Demos', 'audio-player-block'),
+				link: `https://bplugins.com/products/${slug}/#demos`
+			},
+			pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
+			supportUrl: 'https://bplugins.com/support/',
+			dashboardUrl,
+			terms: sprintf(
+				/* translators: %s: Last day of the sale. */
+				__('Sale ends %s. Prices are in USD.', 'audio-player-block'),
+				endDate
+			)
+		}
+	};
+};
