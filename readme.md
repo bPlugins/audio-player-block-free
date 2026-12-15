@@ -55,7 +55,7 @@ To separate configurations cleanly, the plugin registers a custom post type:
 
 Embed any saved Audio Player configuration anywhere on your site:
 ```markdown
-[bpmp_audio_player id="123"]
+[audio_player id="123"]
 ```
 The older `[audio_player id="123"]` keeps working. *Code Reference:* [includes/ShortCode.php](includes/ShortCode.php).
 

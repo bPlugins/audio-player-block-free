@@ -27,7 +27,7 @@ A block for embedding a beautiful audio player on the WordPress website. It supp
 - **Prev/Next Navigation, Time Display and Download Button**: Move between tracks, see the current and total time, and let visitors download the audio file.
 - **Player Customization (Width, Height & Styles)**: Adjust the player’s width and height, and style it with custom colors, backgrounds, hover effects, and other design settings to match your website.
 - **Smart Audio Play / Pause Control**: Play one audio track at a time while automatically pausing others; click again to pause the currently playing audio.
-- **Shortcode Integration**: Show a saved player anywhere with `[bpmp_audio_player id="123"]` (the older `[audio_player id="123"]` keeps working).
+- **Shortcode Integration**: Show a saved player anywhere with `[audio_player id="123"]`.
 
 = Pro Features =
 Audio Player Block Pro is a separate plugin. It adds:
@@ -185,7 +185,6 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Privacy:** The default cover photo, the dashboard images and the opt-in screen images are bundled. The dashboard makes no request to bPlugins or Google Fonts, and demos open only when clicked.
 * **Fix:** The free version has no Pro-only code: it always shows all player elements and uses its own fixed values for Pro style settings. Pro notes name what Pro adds.
 * **Fix:** No JavaScript error when the time display is hidden, and the saved-URL check changes only Audio Player blocks. The Slider theme fits narrow players, the upload button icons show in the editor, and other blocks can be added to an Audio Player post.
-* **New:** Prefixed shortcode `[bpmp_audio_player id="123"]`. `[audio_player]` keeps working.
 * **Update:** Freemius Lite SDK 2.3.2 (the opt-in is asked once after a single activation), Swiper 14.5.0, React Router 7.18.7 and Immer 11.2.14. Requires PHP 7.4.
 * **Removed:** The Black Friday page and the promotion banner.
 

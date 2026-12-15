@@ -16,7 +16,7 @@ const Edit = (props) => {
 
   const id = `${prefix}-${clientId}`;
 
-  const shortcode = `[bpmp_audio_player id=${currentPostId}]`;
+  const shortcode = `[audio_player id=${currentPostId}]`;
 
   return (
     <>

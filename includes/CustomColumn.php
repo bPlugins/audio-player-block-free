@@ -23,7 +23,7 @@ class CustomColumn {
         if ($column_name == 'shortcode') {
             // The copy-on-click behaviour is in build/admin-post.js (no inline onclick).
             echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_ID) . '" data-id="' . esc_attr($post_ID) . '">
-                    <input value="[bpmp_audio_player id=' . esc_attr($post_ID) . ']" readonly>
+                    <input value="[audio_player id=' . esc_attr($post_ID) . ']" readonly>
                     <span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'audio-player-block' ) . '</span>
                   </div>';
         }

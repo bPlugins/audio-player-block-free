@@ -3,6 +3,7 @@ import { gutenbergTabIcon, shortcodeTabIcon, elementorTabIcon } from "./icons";
 // The logo and banner are bundled, so the dashboard loads no images from other servers.
 import logoImg from '../images/icon-128x128.png';
 import bannerImg from '../images/banner-772x250.jpg';
+import productImg from '../images/audio-player-block.png';
 
 const slug = 'audio-player-block';
 
@@ -22,7 +23,7 @@ export const dashboardInfo = (info) => {
 		media: {
 			logo: logoImg,
 			banner: bannerImg,
-			thumbnail: bannerImg,
+			thumbnail: productImg,
 		},
 		pages: {
 			org: `https://wordpress.org/plugins/${slug}/`,
@@ -192,7 +193,7 @@ export const welcomeInfo = (adminUrl) => ({
 					{
 						num: 3,
 						title: 'Copy & Paste Shortcode',
-						body: 'Copy the generated shortcode (e.g. <code>[bpmp_audio_player id="123"]</code>) from the player editor screen or list, and paste it into any post, page, or widget.'
+						body: 'Copy the generated shortcode (e.g. <code>[audio_player id="123"]</code>) from the player editor screen or list, and paste it into any post, page, or widget.'
 					}
 				]
 			},
@@ -215,7 +216,7 @@ export const welcomeInfo = (adminUrl) => ({
 					{
 						num: 3,
 						title: 'Embed Shortcode',
-						body: 'Paste the generated shortcode (e.g. <code>[bpmp_audio_player id="123"]</code>) into the Shortcode widget content settings, and then update/publish the page.'
+						body: 'Paste the generated shortcode (e.g. <code>[audio_player id="123"]</code>) into the Shortcode widget content settings, and then update/publish the page.'
 					}
 				]
 			}
@@ -230,7 +231,6 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Privacy:</strong> The default cover photo, the dashboard images and the opt-in screen images are bundled. The dashboard makes no request to bPlugins or Google Fonts, and demos open only when clicked.',
 				'<strong>Fix:</strong> The free version has no Pro-only code: it always shows all player elements and uses its own fixed values for Pro style settings. Pro notes name what Pro adds.',
 				'<strong>Fix:</strong> No JavaScript error when the time display is hidden, and the saved-URL check changes only Audio Player blocks. The Slider theme fits narrow players, the upload button icons show in the editor, and other blocks can be added to an Audio Player post.',
-				'<strong>New:</strong> Prefixed shortcode [bpmp_audio_player id="123"]. [audio_player] keeps working.',
 				'<strong>Update:</strong> Freemius Lite SDK 2.3.2 (the opt-in is asked once after a single activation), Swiper 14.5.0, React Router 7.18.7 and Immer 11.2.14. Requires PHP 7.4.',
 				'<strong>Removed:</strong> The Black Friday page and the promotion banner.'
 			]
