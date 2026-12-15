@@ -51,7 +51,7 @@ const SwiperSlider = forwardRef(({ playTrack, attributes }, ref) => {
       {audioProperties.map((music, index) => (
         <SwiperSlide key={index}>
           <div className={`thumbnail sliderThumb ${activeSlide === index ? 'activeSlide' : ''}`}>
-            <img src={music.cover.url ? music.cover.url : defaultImg} alt={music.cover.title ? music.cover.title : "Tony"} />
+            <img src={music.cover.url ? music.cover.url : defaultImg} alt={music.cover.title ? music.cover.title : ""} />
           </div>
         </SwiperSlide>
       ))}

@@ -1,6 +1,7 @@
-// Regenerates .pot/.po/.json/.mo via WP-CLI.
+// Regenerates the .pot file via WP-CLI. The plugin has no translation files of its own: translations come from
+// translate.wordpress.org, so no empty en_US .po/.mo/.json files are made.
 //
-// Usage: node scripts/i18n.js --pot=<file.pot> --po=<file.po> [--domain=<text-domain>]
+// Usage: node scripts/i18n.js --pot=<file.pot> [--domain=<text-domain>]
 //
 // Two things break a plain `wp i18n make-pot` on Windows + Local:
 //  1. Local's bare `php` binary has no php.ini, so mbstring (needed by make-pot) is missing.
@@ -21,8 +22,8 @@ const args = Object.fromEntries(
 	})
 );
 
-if (!args.pot || !args.po) {
-	console.error('Usage: node scripts/i18n.js --pot=<file.pot> --po=<file.po> [--domain=<text-domain>]');
+if (!args.pot) {
+	console.error('Usage: node scripts/i18n.js --pot=<file.pot> [--domain=<text-domain>]');
 	process.exit(1);
 }
 
@@ -128,16 +129,9 @@ try {
 	const domain = args.domain ? ` --domain=${args.domain}` : '';
 	// bundled/ is gulp's staging copy of the whole plugin; scanning it duplicates every JS translation file.
 	run(`wp i18n make-pot . ${args.pot} --exclude=src,bundled,zip,scripts${domain}`);
-	fs.copyFileSync(args.pot, args.po);
-	// make-json never deletes JSON for scripts that lost their strings, so start clean each run.
-	fs.readdirSync('languages')
-		.filter((file) => file.endsWith('.json'))
-		.forEach((file) => fs.rmSync(path.join('languages', file)));
-	run('wp i18n make-json languages/ --no-purge');
-	run('wp i18n make-mo languages/');
-	console.log('[i18n] Translation files updated.');
+	console.log('[i18n] Translation template updated.');
 } catch (e) {
-	console.error('\n[i18n] WP-CLI failed, translation files were not fully updated (see error above).\n');
+	console.error('\n[i18n] WP-CLI failed, the translation template was not updated (see error above).\n');
 	process.exitCode = 1;
 } finally {
 	if (tempConfigDir) {

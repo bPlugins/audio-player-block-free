@@ -42,13 +42,18 @@ class Init {
                 $attributes = preg_replace_callback(
                     '/"url"\s*:\s*"([^"]+)"/i',
                     function( $matches ) {
-                        $url = $matches[1];
+                        // The value is JSON text ("&" is stored as \u0026), so decode it before checking the scheme.
+                        $url = json_decode( '"' . $matches[1] . '"' );
+                        if ( ! is_string( $url ) ) {
+                            return $matches[0];
+                        }
                         // Browsers strip tab/newline/CR from anywhere in a URL before parsing
                         // its scheme, so check the cleaned value, not just the literal string.
                         if ( preg_match( '/^(javascript|data|vbscript):/i', trim( str_replace( array( "\t", "\n", "\r" ), '', $url ) ) ) ) {
                             return '"url":""';
                         }
-                        return '"url":"' . esc_url_raw( $url, array( 'http', 'https' ) ) . '"';
+                        // Any other address is saved exactly as it was typed (query strings with & stay intact).
+                        return $matches[0];
                     },
                     $block[1]
                 );

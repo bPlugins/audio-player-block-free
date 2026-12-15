@@ -9,7 +9,7 @@
 		"lint:js": "wp-scripts lint-js",
 		"format": "wp-scripts format",
 		"start": "wp-scripts start --webpack-copy-php",
-		"i18n": "node scripts/i18n.js --pot=languages/audio-player-block.pot --po=languages/audio-player-block-en_US.po",
+		"i18n": "node scripts/i18n.js --pot=languages/audio-player-block.pot",
 		"plugin-zip": "wp-scripts plugin-zip",
 		"build": "wp-scripts build --webpack-copy-php && (npm run i18n || node -e \"console.log('i18n failed')\") && gulp bundle && gulp zip && node -e \"const fs = require('fs'); const rm = () => { try { fs.rmSync('bundled', { recursive: true, force: true }); } catch (e) { if (e.code === 'EPERM') { setTimeout(rm, 100); } else { throw e; } } }; rm();\"",
 		"bundle": "gulp bundle",
@@ -18,9 +18,11 @@
 	"author": "Md. Shamim Islam",
 	"license": "GPL-3.0-or-later",
 	"dependencies": {
+		"@dnd-kit/core": "^6.3.1",
+		"@dnd-kit/sortable": "^10.0.0",
+		"@dnd-kit/utilities": "^3.2.2",
 		"immer": "^11.2.14",
 		"react-router-dom": "^7.18.7",
-		"react-sortable-hoc": "^2.0.0",
 		"swiper": "^14.5.0"
 	},
 	"devDependencies": {

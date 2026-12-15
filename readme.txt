@@ -26,7 +26,7 @@ A block for embedding a beautiful audio player on the WordPress website. It supp
 - **Default and Slider Themes**: Two player themes, each with its own look.
 - **Prev/Next Navigation, Time Display and Download Button**: Move between tracks, see the current and total time, and let visitors download the audio file.
 - **Player Customization (Width, Height & Styles)**: Adjust the player’s width and height, and style it with custom colors, backgrounds, hover effects, and other design settings to match your website.
-- **Smart Audio Play / Pause Control**: Play one audio track at a time while automatically pausing others; click again to pause the currently playing audio.
+- **Smart Audio Play / Pause Control**: In the Default theme, starting a player pauses the other players on the page; click again to pause the current audio.
 - **Shortcode Integration**: Show a saved player anywhere with `[audio_player id="123"]`.
 
 = Pro Features =
@@ -70,7 +70,7 @@ How to build it:
 == External Services ==
 
 = Freemius and bPlugins (only after you opt in) =
-After activation, the plugin asks once whether you want to share usage data. Nothing is sent unless you click "Allow & Continue". If you opt in, your name, email address, site URL and title, WordPress, PHP and plugin versions, language and the plugin's active/inactive state are sent to Freemius (wp.freemius.com, which processes the opt-in) and to bPlugins (api.bplugins.com, which forwards plugin activation and deactivation events to Freemius). You can opt out at any time from the "Opt Out" link on the Plugins screen.
+After activation, the plugin asks once whether you want to share usage data. Nothing is sent unless you click "Allow & Continue". If you opt in, your name, email address, site URL and title, WordPress, PHP and plugin versions, language and the plugin's active/inactive state are sent to Freemius (wp.freemius.com, which processes the opt-in) and to bPlugins (api.bplugins.com, which forwards plugin activation and deactivation events to Freemius). The opt-in also signs the admin up for plugin update and offer emails. The site's Freemius API keys and a hashed site ID pass through api.bplugins.com, and so do permission changes made with "Opt Out". You can opt out at any time from the "Opt Out" link on the Plugins screen.
 Freemius: Terms https://freemius.com/terms/ – Privacy Policy https://freemius.com/privacy/
 bPlugins: Terms https://bplugins.com/terms-of-service/ – Privacy Policy https://bplugins.com/privacy-policy/
 
@@ -95,10 +95,10 @@ The pricing, feature-compare and "Our Plugins" screens in the dashboard are bund
 * **Swiper 14** (MIT, https://github.com/nolimits4web/swiper): the Slider theme.
 * **React Router 7** (MIT, https://github.com/remix-run/react-router): the admin dashboard tabs.
 * **Immer 11** (MIT, https://github.com/immerjs/immer): editor settings updates.
-* **react-sortable-hoc 2** (MIT, https://github.com/clauderic/react-sortable-hoc): reordering audio tracks in the editor.
+* **dnd-kit** (core 6, sortable 10, utilities 3; MIT, https://github.com/clauderic/dnd-kit): reordering audio tracks in the editor.
 
 = Default cover photo =
-* Photo by Ron Lach on Pexels (https://www.pexels.com/photo/10676939/), free to use under the Pexels license (https://www.pexels.com/license/). Bundled in `build/images`.
+* The default cover image was made by bPlugins for this plugin and is released under the same GPL license as the plugin. It is bundled in `build/images`.
 
 
 = Feedback =
@@ -181,11 +181,11 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 == Changelog ==
 
 = 1.6.7 - 15 Dec, 2026 =
-* **Security:** Block style values are checked before they are used in CSS. The shortcode shows only published Audio Player posts, and private ones only to users who can read them.
-* **Privacy:** The default cover photo, the dashboard images and the opt-in screen images are bundled. The dashboard makes no request to bPlugins or Google Fonts, and demos open only when clicked.
+* **Security:** Block style values and Custom CSS are checked before they are used in CSS. The shortcode shows only published Audio Player posts, and private ones only to users who can read them.
+* **Privacy:** The default cover image (now made by bPlugins), the dashboard images and the opt-in screen images are bundled. The dashboard makes no request to bPlugins or Google Fonts, and demos open only when clicked.
 * **Fix:** The free version has no Pro-only code: it always shows all player elements and uses its own fixed values for Pro style settings. Pro notes name what Pro adds.
-* **Fix:** No JavaScript error when the time display is hidden, and the saved-URL check changes only Audio Player blocks. The Slider theme fits narrow players, the upload button icons show in the editor, and other blocks can be added to an Audio Player post.
-* **Update:** Freemius Lite SDK 2.3.2 (the opt-in is asked once after a single activation), Swiper 14.5.0, React Router 7.18.7 and Immer 11.2.14. Requires PHP 7.4.
+* **Fix:** No JavaScript error when the time display is hidden, and the saved-URL check changes only Audio Player blocks and leaves addresses with & as they are. The Slider theme fits narrow players, the upload button icons show in the editor, and other blocks can be added to an Audio Player post.
+* **Update:** Freemius Lite SDK 2.3.2 (the opt-in is asked once after a single activation), Swiper 14.5.0, React Router 7.18.7, Immer 11.2.14 and dnd-kit for the track order. Unused code and images are removed. Requires PHP 7.4.
 * **Removed:** The Black Friday page and the promotion banner.
 
 = 1.6.6 - 2 Dec, 2026 =
@@ -205,7 +205,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 = 1.6.0 - 04 June, 2026 =
 * **New:** Added uninstall data cleanup settings to wipe database configs and post type records on delete.
-* **Improved:** Removed the locked Pro fields from the Gutenberg editor; short notes now say what the Pro version adds.
+* **Improved:** Streamlined the Gutenberg editor settings; short notes now say what the Pro version adds.
 * **Updated:** Redesigned the shortcode copy-to-clipboard UI column in the audio player block CPT admin table for a better user experience.
 * **Updated:** Streamlined editor Settings controls for free users, focusing on Default and Slider theme controls.
 * **Updated:** Removed Pro-only theme styling and assets to reduce package footprint.
@@ -215,12 +215,12 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Updated:** Freemius SDK update new version.
 
 = 1.5.1 - 19 March, 2026 =
-* Added auto height for all tracks
+* Added auto height for all tracks (a Pro feature now)
 
 = 1.5.0 - 16 March, 2026 =
-* Updated track limit (threshold) control for playlist layouts
-* Added new 'Show Less' button and text editing option
-* Added new pro features modal
+* Updated track limit (threshold) control for playlist layouts (a Pro feature now)
+* Added new 'Show Less' button and text editing option (a Pro feature now)
+* Added a window that lists the Pro features
 
 = 1.4.5 - 25 Feb, 2026 =
 * Added “Help & Demos” quick access link in Plugins page.
@@ -258,7 +258,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Optimize dashboard layout and change cover photo some layouts
 
 = 1.3.2 - 11 April, 2025 =
-* Added loop, auto-play and cutom stop button
+* Added loop, auto-play and custom stop button (a Pro feature now)
 
 = 1.3.1 - 21 March, 2025 =
 * Update custom dashboard styles

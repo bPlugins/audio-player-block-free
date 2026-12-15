@@ -1,19 +1,28 @@
 import { useState } from 'react';
-import { SortableContainer, SortableElement, SortableHandle, arrayMove } from 'react-sortable-hoc';
+import { DndContext, closestCenter, PointerSensor, KeyboardSensor, useSensor, useSensors } from '@dnd-kit/core';
+import { SortableContext, verticalListSortingStrategy, sortableKeyboardCoordinates, useSortable, arrayMove } from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
 
 import './Sortable.scss';
 import { closeIcon, copyIcon, gripIcon } from '../../../../utils/icons';
 
-
-const DragHandle = SortableHandle(() => <div className='gripIcon'>{gripIcon}</div>);
-
-const SortableItem = SortableElement(({ sortIndex: index, removeItem, duplicateItem, ItemSettings, active, setActive, ...props }) => {
+const SortableItem = ({ sortIndex: index, removeItem, duplicateItem, ItemSettings, active, setActive, ...props }) => {
 	const { attributes, arrKey } = props;
 	const items = attributes[arrKey];
+	const { setNodeRef, setActivatorNodeRef, listeners, attributes: dragAttributes, transform, transition, isDragging } = useSortable({ id: String(index) });
 
-	return <div className='bPlSortablePanelItem'>
+	const style = {
+		transform: CSS.Transform.toString(transform),
+		transition,
+		position: 'relative',
+		zIndex: isDragging ? 2 : undefined,
+		opacity: isDragging ? 0.85 : undefined,
+		background: isDragging ? '#fff' : undefined
+	};
+
+	return <div className='bPlSortablePanelItem' ref={setNodeRef} style={style}>
 		<div className='itemsPanelHeader mt10'>
-			<DragHandle />
+			<div className='gripIcon' ref={setActivatorNodeRef} {...dragAttributes} {...listeners}>{gripIcon}</div>
 
 			<div className='panel-header-title'>
 				<p onClick={() => setActive(active === index ? null : index)}>
@@ -32,16 +41,7 @@ const SortableItem = SortableElement(({ sortIndex: index, removeItem, duplicateI
 			<ItemSettings {...props} index={index} />
 		</div>
 	</div>
-});
-
-const SortableList = SortableContainer((props) => {
-	const { attributes, arrKey } = props;
-	const items = attributes[arrKey];
-
-	return <div className='bPlItemsPanel'>
-		{items.map((__, index) => <SortableItem key={index} index={index} sortIndex={index}	{...props} />)}
-	</div>
-});
+};
 
 const Sortable = (props) => {
 	const { attributes, setAttributes, arrKey } = props;
@@ -49,17 +49,25 @@ const Sortable = (props) => {
 
 	const [active, setActive] = useState(0);
 
-	const onSortEnd = ({ oldIndex, newIndex }) => {
-		setAttributes({ [arrKey]: arrayMove(items, oldIndex, newIndex) });
+	// Only the grip icon starts a drag; the keyboard can reorder as well.
+	const sensors = useSensors(
+		useSensor(PointerSensor, { activationConstraint: { distance: 3 } }),
+		useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
+	);
+
+	const onDragEnd = ({ active: from, over }) => {
+		if (!over || from.id === over.id) {
+			return;
+		}
+		setAttributes({ [arrKey]: arrayMove(items, Number(from.id), Number(over.id)) });
 	};
 
-	const sortProps = {
-		...props,
-		active,
-		setActive,
-		onSortEnd
-	}
-
-	return <SortableList useDragHandle {...sortProps} />
+	return <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
+		<SortableContext items={items.map((__, index) => String(index))} strategy={verticalListSortingStrategy}>
+			<div className='bPlItemsPanel'>
+				{items.map((__, index) => <SortableItem key={index} sortIndex={index} {...props} active={active} setActive={setActive} />)}
+			</div>
+		</SortableContext>
+	</DndContext>
 };
 export default Sortable;

@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { PanelBody, PanelRow, Button, Dashicon } from '@wordpress/components';
 
 import Sortable from './Sortable';
@@ -66,9 +66,9 @@ const ItemsPanel = (properties) => {
 		{'sortable' === design && <Sortable {...props} />}
 
 		<div className='addItem mt15'>
-			<Button label={__('Add New') + ' ' + itemLabel} onClick={addNewItem}>
+			<Button label={sprintf(__('Add New %s', 'audio-player-block'), itemLabel)} onClick={addNewItem}>
 				<Dashicon icon='plus' />
-				{__('Add New') + ' ' + itemLabel}
+				{sprintf(__('Add New %s', 'audio-player-block'), itemLabel)}
 			</Button>
 		</div>
 	</>
@@ -76,12 +76,12 @@ const ItemsPanel = (properties) => {
 export default ItemsPanel;
 
 const ItemAction = ({ items, index, duplicateItem, removeItem }) => <PanelRow className='itemAction mt20 mb15'>
-	<Button className='duplicateItem' label={__('Duplicate')} onClick={e => duplicateItem(e, index)}>
-		{copyIcon}{__('Duplicate')}
+	<Button className='duplicateItem' label={__('Duplicate', 'audio-player-block')} onClick={e => duplicateItem(e, index)}>
+		{copyIcon}{__('Duplicate', 'audio-player-block')}
 	</Button>
 
-	{1 < items?.length && <Button className='removeItem' label={__('Remove')} onClick={e => removeItem(e, index)}>
+	{1 < items?.length && <Button className='removeItem' label={__('Remove', 'audio-player-block')} onClick={e => removeItem(e, index)}>
 		<Dashicon icon='no' />
-		{__('Remove')}
+		{__('Remove', 'audio-player-block')}
 	</Button>}
 </PanelRow>

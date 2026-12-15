@@ -227,11 +227,11 @@ export const welcomeInfo = (adminUrl) => ({
 			version: '1.6.7 - 15 Dec, 2026',
 			type: 'fix',
 			list: [
-				'<strong>Security:</strong> Block style values are checked before they are used in CSS. The shortcode shows only published Audio Player posts, and private ones only to users who can read them.',
-				'<strong>Privacy:</strong> The default cover photo, the dashboard images and the opt-in screen images are bundled. The dashboard makes no request to bPlugins or Google Fonts, and demos open only when clicked.',
+				'<strong>Security:</strong> Block style values and Custom CSS are checked before they are used in CSS. The shortcode shows only published Audio Player posts, and private ones only to users who can read them.',
+				'<strong>Privacy:</strong> The default cover image (now made by bPlugins), the dashboard images and the opt-in screen images are bundled. The dashboard makes no request to bPlugins or Google Fonts, and demos open only when clicked.',
 				'<strong>Fix:</strong> The free version has no Pro-only code: it always shows all player elements and uses its own fixed values for Pro style settings. Pro notes name what Pro adds.',
-				'<strong>Fix:</strong> No JavaScript error when the time display is hidden, and the saved-URL check changes only Audio Player blocks. The Slider theme fits narrow players, the upload button icons show in the editor, and other blocks can be added to an Audio Player post.',
-				'<strong>Update:</strong> Freemius Lite SDK 2.3.2 (the opt-in is asked once after a single activation), Swiper 14.5.0, React Router 7.18.7 and Immer 11.2.14. Requires PHP 7.4.',
+				'<strong>Fix:</strong> No JavaScript error when the time display is hidden, and the saved-URL check changes only Audio Player blocks and leaves addresses with & as they are. The Slider theme fits narrow players, the upload button icons show in the editor, and other blocks can be added to an Audio Player post.',
+				'<strong>Update:</strong> Freemius Lite SDK 2.3.2 (the opt-in is asked once after a single activation), Swiper 14.5.0, React Router 7.18.7, Immer 11.2.14 and dnd-kit for the track order. Unused code and images are removed. Requires PHP 7.4.',
 				'<strong>Removed:</strong> The Black Friday page and the promotion banner.'
 			]
 		},

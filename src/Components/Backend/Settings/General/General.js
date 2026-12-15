@@ -26,7 +26,7 @@ const General = ({ attributes, setAttributes, premiumProps, device }) => {
             setAttributes(themeSwitch(val, attributes))
           }
         />
-        <Notice status='premium' isIcon={true} className='mt10 mb20'>
+        <Notice status='info' className='mt10 mb20'>
           {__('The Pro version adds the OneHaash, Wooden, Lite and Card themes, auto play, loop, and options to hide player elements. The free version always shows all player elements.', 'audio-player-block')}
         </Notice>
 

@@ -9,7 +9,7 @@ import { TabPanel } from "@wordpress/components";
 import { getByDevice, setByDevice } from "../../../utils/functions";
 import { tabController, updateData } from "../../../../../bpl-tools/utils/functions";
 import ProCard from "./ProCard";
-import Advanced from "../../../../../bpl-tools/Advanced";
+import AdvancedPanel from "./AdvancedPanel";
 import { generalStyleTabs } from "../../../utils/options";
 import General from "./General/General";
 import Style from "./Style/Style";
@@ -53,15 +53,9 @@ const Settings = ({ attributes, setAttributes, device, activeIndex, setActiveInd
               )}
 
               {"advanced" === tab.name && (
-                <Advanced
+                <AdvancedPanel
                   advanced={advanced}
                   onChange={(val) => setAttributes({ advanced: val })}
-                  enabled={{
-                    dimension: ["padding"],
-                    background: ["normal", "hover"],
-                    borderShadow: ["normal", "hover", "border", "shadow"],
-                    responsive: true,
-                  }}
                 />
               )}
             </>

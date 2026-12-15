@@ -70,7 +70,7 @@ const Style = ({ attributes, setAttributes, device, updateObj }) => {
           onChange={(val) => updateObj("style", val, "artist", "colors")}
         />
 
-        <Notice status='premium' isIcon={true} className='mt20'>
+        <Notice status='info' className='mt20'>
           {__('Artist Opacity is available in the Pro version.', 'audio-player-block')}
         </Notice>
 
@@ -111,7 +111,7 @@ const Style = ({ attributes, setAttributes, device, updateObj }) => {
           </>
         )}
 
-        <Notice status='premium' isIcon={true} className='mt20'>
+        <Notice status='info' className='mt20'>
           {__('Thumbnail Border & Border Radius settings are available in the Pro version.', 'audio-player-block')}
         </Notice>
       </PanelBody>
@@ -180,7 +180,7 @@ const Style = ({ attributes, setAttributes, device, updateObj }) => {
           )}
         </TabPanel>
 
-        <Notice status='premium' isIcon={true} className='mt20'>
+        <Notice status='info' className='mt20'>
           {theme === 'slider'
             ? __('Input Height, Border Radius, and seek slider Thumb (Width, Shadow, Outline, Radius) settings are available in the Pro version.', 'audio-player-block')
             : __('Input Height and Border Radius settings are available in the Pro version.', 'audio-player-block')
@@ -241,7 +241,7 @@ const Style = ({ attributes, setAttributes, device, updateObj }) => {
           }
         />
 
-        <Notice status='premium' isIcon={true} className='mt20'>
+        <Notice status='info' className='mt20'>
           {__('Controls Border and Hover Border settings are available in the Pro version.', 'audio-player-block')}
         </Notice>
       </PanelBody>
@@ -264,7 +264,7 @@ const Style = ({ attributes, setAttributes, device, updateObj }) => {
           onChange={(val) => updateObj("style", val, "time", "colors")}
         />
 
-        <Notice status='premium' isIcon={true} className='mt20'>
+        <Notice status='info' className='mt20'>
           {__('Time Display Radius setting is available in the Pro version.', 'audio-player-block')}
         </Notice>
       </PanelBody>
