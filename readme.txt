@@ -27,7 +27,7 @@ A block for embedding a beautiful audio player on the WordPress website. It supp
 - **Prev/Next Navigation, Time Display and Download Button**: Move between tracks, see the current and total time, and let visitors download the audio file.
 - **Player Customization (Width, Height & Styles)**: Adjust the player’s width and height, and style it with custom colors, backgrounds, hover effects, and other design settings to match your website.
 - **Smart Audio Play / Pause Control**: In the Default theme, starting a player pauses the other players on the page; click again to pause the current audio.
-- **Shortcode Integration**: Show a saved player anywhere with `[audio_player id="123"]`.
+- **Shortcode Integration**: Show a saved player anywhere with `[audio_player id="123"]`. The same player also answers to `[bpmp_audio_player id="123"]`, which is useful when another plugin uses the name `[audio_player]`.
 
 = Pro Features =
 Audio Player Block Pro is a separate plugin. It adds:
