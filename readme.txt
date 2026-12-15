@@ -7,7 +7,7 @@ Tested up to: 7.2
 Stable tag: 1.6.7
 Requires PHP: 7.4
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 A block for embedding a beautiful audio player.
 
@@ -59,7 +59,7 @@ Audio Player Block Pro is a separate plugin. It adds:
 
 == Source Code ==
 
-The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is on GitHub: https://github.com/bPlugins/audio-player-block-free (release tag `v1.6.7`: https://github.com/bPlugins/audio-player-block-free/tree/v1.6.7). You can report bugs and contribute there too.
+The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is on GitHub: https://github.com/bPlugins/audio-player-block-free (release tag `v1.6.7`: https://github.com/bPlugins/audio-player-block-free/releases/tag/v1.6.7). You can report bugs and contribute there too.
 
 How to build it:
 
