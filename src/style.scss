@@ -180,7 +180,8 @@ $primary-clr: rgba(228, 228, 229, 1);
 				}
 
 				.time {
-					min-width: 65px;
+					// Narrow players get narrower time labels, so the progress bar keeps its room.
+					min-width: min(65px, 20%);
 					width: inherit;
 					max-width: max-content;
 					text-align: center;

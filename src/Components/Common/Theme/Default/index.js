@@ -11,7 +11,7 @@ const Default = ({ attributes }) => {
 
 	useEffect(() => {
 		if (audioProperties?.length && defaultRef.current) {
-			MP3Player(defaultRef.current, audioProperties, options, setActiveIndex);
+			MP3Player(defaultRef.current, audioProperties, setActiveIndex);
 		}
 	}, [audioProperties, elements, options]);
 

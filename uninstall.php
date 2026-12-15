@@ -30,3 +30,8 @@ if ( get_option( 'bpmp_delete_data_on_uninstall', false ) ) {
 	// Delete the uninstall option itself
 	delete_option( 'bpmp_delete_data_on_uninstall' );
 }
+
+// Always remove the old sale notice flag and the activation redirect flag; nothing else uses them.
+// The opt-in options are kept, because Audio Player Block Pro can use them too.
+delete_metadata( 'user', 0, 'apb_promo_banner_dismissed_permanent', '', true );
+delete_transient( 'audio-player-block-activation-redirect' );

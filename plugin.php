@@ -4,9 +4,9 @@
  * Plugin Name: Audio Player Block – Advanced Block for Embedding Audio Files
  * Plugin URI: https://bplugins.com/products/audio-player-block/
  * Description: Listen Music on the Web.
- * Version: 1.6.6
+ * Version: 1.6.7
  * Requires at least: 6.5
- * Requires PHP: 7.1
+ * Requires PHP: 7.4
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -19,9 +19,9 @@ if (!defined('ABSPATH')) {
 };
 
 if (function_exists('bpmp_fs')) {
-	bpmp_fs()->set_basename( true, __FILE__ );
+	bpmp_fs()->set_basename( false, __FILE__ );
 } else {
-	define('BPMP_VERSION', isset($_SERVER['HTTP_HOST']) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.6.6');
+	define('BPMP_VERSION', '1.6.7');
 	define('BPMP_DIR_URL', plugin_dir_url(__FILE__));
 	define('BPMP_DIR_PATH', plugin_dir_path(__FILE__));
 
@@ -38,6 +38,7 @@ if (function_exists('bpmp_fs')) {
 					'type'                => 'plugin',
 					'public_key'          => 'pk_44dc77a45966f6bb4960f3efe87d5',
 					'is_premium'          => false,
+					'icon'                => plugin_dir_url( __FILE__ ) . 'assets/images/icon-128x128.png',
 					'menu'                => array(
 						'slug'           => 'edit.php?post_type=audio_player_block',
 						'first-path'     => 'edit.php?post_type=audio_player_block&page=bpmp_demo_page#/welcome',
@@ -55,19 +56,11 @@ if (function_exists('bpmp_fs')) {
 
 	require_once BPMP_DIR_PATH . 'includes/core.php';
 
-	if ( file_exists( BPMP_DIR_PATH . 'includes/class-apb-deal.php' ) ) {
-		require_once BPMP_DIR_PATH . 'includes/class-apb-deal.php';
-	}
-
-	if ( file_exists( BPMP_DIR_PATH . 'includes/class-apb-promo-banner.php' ) ) {
-		require_once BPMP_DIR_PATH . 'includes/class-apb-promo-banner.php';
-	}
-
 	add_filter( 'plugin_action_links_' . plugin_basename(__FILE__), 'bpmp_add_help_demo_link' );
 
 	function bpmp_add_help_demo_link( $links ) {
 
-		$help_link = '<a href="' . admin_url( 'edit.php?post_type=audio_player_block&page=bpmp_demo_page' ) . '" style="color:#FF7A00;font-weight:bold;">Help & Demos</a>';
+		$help_link = '<a href="' . esc_url( admin_url( 'edit.php?post_type=audio_player_block&page=bpmp_demo_page' ) ) . '">' . esc_html__( 'Help & Demos', 'audio-player-block' ) . '</a>';
 
 		$links[] = $help_link;
 

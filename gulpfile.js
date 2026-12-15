@@ -14,6 +14,8 @@ function bundle() {
       "!package.json",
       "!package-lock.json",
       "!webpack.config.js",
+      "!babel.config.js",
+      "!bin/**",
       "!.gitignore",
       "!.eslintrc.js",
       "!README.md",

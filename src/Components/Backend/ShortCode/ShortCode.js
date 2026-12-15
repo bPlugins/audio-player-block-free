@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { __ } from "@wordpress/i18n";
 import "./shortcode.scss";
 
 const ShortCode = ({ shortcode }) => {
@@ -21,7 +22,7 @@ const ShortCode = ({ shortcode }) => {
             setCopied(true);
 
             if (tooltip.current) {
-                tooltip.current.innerHTML = "Copied Successfully!";
+                tooltip.current.textContent = __("Copied Successfully!", "audio-player-block");
                 tooltip.current.classList.add("copied");
             }
 
@@ -29,7 +30,7 @@ const ShortCode = ({ shortcode }) => {
                 setCopied(false);
 
                 if (tooltip.current) {
-                    tooltip.current.innerHTML = "Copy To Clipboard";
+                    tooltip.current.textContent = __("Copy To Clipboard", "audio-player-block");
                     tooltip.current.classList.remove("copied");
                 }
             }, 1500);
@@ -64,7 +65,7 @@ const ShortCode = ({ shortcode }) => {
             <div className="audioPlayerShortCodeInner">
                 <div className="audioPlayerShortCodeInputWrapper">
                     <span ref={tooltip} className="tooltip">
-                        Copy To Clipboard
+                        {__("Copy To Clipboard", "audio-player-block")}
                     </span>
 
                     <div className="audioPlayerShortCodeInput">
@@ -97,7 +98,7 @@ const ShortCode = ({ shortcode }) => {
                     </div>
                 </div>
                 <div className="audioPlayerShortCodeHeader">
-                    <span>Copy the shortcode and use it anywhere.</span>
+                    <span>{__("Copy the shortcode and use it anywhere.", "audio-player-block")}</span>
                 </div>
             </div>
         </div>

@@ -21,8 +21,9 @@ class CustomColumn {
 
     function bpmp_audioPlayerManageCustomColumns($column_name, $post_ID){
         if ($column_name == 'shortcode') {
-            echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_ID) . '">
-                    <input value="[audio_player id=' . esc_attr($post_ID) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr($post_ID) . '\')" readonly>
+            // The copy-on-click behaviour is in build/admin-post.js (no inline onclick).
+            echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_ID) . '" data-id="' . esc_attr($post_ID) . '">
+                    <input value="[bpmp_audio_player id=' . esc_attr($post_ID) . ']" readonly>
                     <span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'audio-player-block' ) . '</span>
                   </div>';
         }

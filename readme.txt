@@ -3,9 +3,9 @@ Contributors: bplugins, abuhayat, freemius, shamim10
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, audio player block, mp3 player, Gutenberg block
 Requires at least: 6.5
-Tested up to: 7.1
-Stable tag: 1.6.6
-Requires PHP: 7.1
+Tested up to: 7.2
+Stable tag: 1.6.7
+Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -23,29 +23,30 @@ A block for embedding a beautiful audio player on the WordPress website. It supp
 - **Multiple Audio Management (Add / Remove Audios)**: Easily add or remove multiple audio tracks from the player with full control over your playlist.
 - **Track Details Input (Title & Artist)**: Set a custom title and artist name for each audio track to keep your content well organized.
 - **Cover Image & Audio File Upload**: Upload audio files along with a cover image to create a more engaging and visually appealing audio player.
+- **Default and Slider Themes**: Two player themes, each with its own look.
+- **Prev/Next Navigation, Time Display and Download Button**: Move between tracks, see the current and total time, and let visitors download the audio file.
 - **Player Customization (Width, Height & Styles)**: Adjust the player’s width and height, and style it with custom colors, backgrounds, hover effects, and other design settings to match your website.
 - **Smart Audio Play / Pause Control**: Play one audio track at a time while automatically pausing others; click again to pause the currently playing audio.
-- **Shortcode Integration**: Use shortcode support to display the audio player anywhere on your website with ease.
+- **Shortcode Integration**: Show a saved player anywhere with `[bpmp_audio_player id="123"]` (the older `[audio_player id="123"]` keeps working).
 
 = Pro Features =
-- **Customize 5 Different Themes**: Add 5 new themes with different looks and settings.
-- **Auto Play**: Automatically start the next song once the current one ends, if enabled.
-- **Loop Mode**: Enable looping of the current track once it finishes playing.
-- **Navigation Prev/Next**: Easily navigate to the previous or next track in the playlist.
-- **Current & Total Time Display**: Shows the current & total playback time of the audio track.
-- **Custom Stop Button**: Show or hide a custom stop button based on your settings.
-- **Input Range Thumb**: Customize the style of the range slider thumb for seeking.
-- **Playback Speed Control**: Enable or disable playback speed adjustment options.
-- **Download Icon**: Add an option to download the audio file directly from the player.
-- **Forward & Backward Button Visibility**: Show or hide the forward & backward button for skipping parts of the track.
-- **Artist Opacity**: Control the transparency of the artist's name display.
+Audio Player Block Pro is a separate plugin. It adds:
+
+- **4 More Themes**: OneHaash, Wooden, Lite and Card.
+- **Auto Play**: Automatically start the next song once the current one ends.
+- **Loop Mode**: Loop the current track once it finishes playing.
+- **Show or Hide Player Elements**: Choose which of navigation, time display, download button and range thumb are shown. The free version always shows them.
+- **Custom Stop Button**: Show or hide a custom stop button.
+- **Playback Speed Control**: Let listeners change the playback speed.
+- **Forward & Backward Buttons**: Skip forward or back inside a track.
+- **Artist Opacity**: Control the transparency of the artist's name.
 - **Thumbnail Border & Radius**: Customize the border & radius of the track's thumbnail image.
 - **Input Range Height & Radius**: Adjust the height & radius of the seek range slider.
-- **Controls Border & Hover Border**: Customize the border & hover border style of the player controls.
-- **Time Display Radius**: Customize the corner radius of the time display boxes.
-- **Thumb Width, Radius, Outline & Shadow**: Adjust the width, radius, outline & shadow of the seek range slider thumb.
-- **Wave Normal & Light Color**: Set the base color & light of the audio waveform.
-- **Playlist Border & Radius**: Customize the border and corner radius of the playlist displayed below the lite audio player.
+- **Controls Border & Hover Border**: Customize the border & hover border of the player controls.
+- **Time Display Radius**: Customize the corner radius of the time display.
+- **Thumb Width, Radius, Outline & Shadow**: Style the seek range slider thumb.
+- **Wave Normal & Light Color**: Set the base color & light color of the audio waveform.
+- **Playlist Border & Radius**: Style the playlist shown below the Lite player.
 
 
 = How to use =
@@ -58,15 +59,46 @@ A block for embedding a beautiful audio player on the WordPress website. It supp
 
 == Source Code ==
 
-You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository: 
-[**Audio Player Block on GitHub**](https://github.com/bPlugins/audio-player-block-free)
+The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is on GitHub: https://github.com/bPlugins/audio-player-block-free (release tag `v1.6.7`: https://github.com/bPlugins/audio-player-block-free/tree/v1.6.7). You can report bugs and contribute there too.
 
-= bpl-tools =
+How to build it:
 
-* **Source / GitHub**: https://github.com/bPlugins/bpl-tools
-* **License**: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
-* **Purpose**: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* **External Services**: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
+1. The plugin uses the shared library bpl-tools 2.3.0 (GPL-2.0-or-later, https://github.com/bPlugins/bpl-tools/tree/v2.3.0) for its editor controls and admin dashboard. Place it in `wp-content/plugins/bpl-tools`, next to this plugin (`wp-content/plugins/audio-player-block`).
+2. In the plugin folder run `npm ci`, then `npm run build`. This compiles `src/` into `build/` and makes the zip.
+3. `vendor/freemius-lite` is the Freemius Lite SDK 2.3.2. Its source code, including the uncompiled opt-in screen, is on GitHub: https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.2
+
+== External Services ==
+
+= Freemius and bPlugins (only after you opt in) =
+After activation, the plugin asks once whether you want to share usage data. Nothing is sent unless you click "Allow & Continue". If you opt in, your name, email address, site URL and title, WordPress, PHP and plugin versions, language and the plugin's active/inactive state are sent to Freemius (wp.freemius.com, which processes the opt-in) and to bPlugins (api.bplugins.com, which forwards plugin activation and deactivation events to Freemius). You can opt out at any time from the "Opt Out" link on the Plugins screen.
+Freemius: Terms https://freemius.com/terms/ – Privacy Policy https://freemius.com/privacy/
+bPlugins: Terms https://bplugins.com/terms-of-service/ – Privacy Policy https://bplugins.com/privacy-policy/
+
+= Freemius checkout =
+The "Buy Now" buttons on the dashboard Pricing and Feature Comparison tabs open the Freemius checkout (checkout.freemius.com) in a new tab, only when you click them.
+Terms: https://freemius.com/terms/ – Privacy Policy: https://freemius.com/privacy/
+
+= Live demos on the dashboard page =
+The Demos tab of the admin-only dashboard links to live player demos on bblockswp.com. Nothing is loaded from the demo site inside WordPress; a demo opens in a new tab only when you click its link, and the demo site then receives your IP address and browser details. bblockswp.com is run by bPlugins.
+Terms: https://bplugins.com/terms-of-service/ – Privacy Policy: https://bplugins.com/privacy-policy/
+
+The pricing, feature-compare and "Our Plugins" screens in the dashboard are bundled with the plugin; they make no request to bPlugins. The dashboard logo and banner, the default cover photo and the opt-in screen images are local files, and no Google Fonts are loaded. Audio files and cover images load from the addresses you enter in the player.
+
+== Third-Party Libraries ==
+
+= Freemius Lite SDK 2.3.2 =
+* **GitHub:** https://github.com/bPlugins/freemius-lite-sdk
+* **License:** GPL-2.0-or-later
+* **Purpose:** The optional usage-data opt-in described in "External Services".
+
+= Other JavaScript libraries (compiled into build/) =
+* **Swiper 14** (MIT, https://github.com/nolimits4web/swiper): the Slider theme.
+* **React Router 7** (MIT, https://github.com/remix-run/react-router): the admin dashboard tabs.
+* **Immer 11** (MIT, https://github.com/immerjs/immer): editor settings updates.
+* **react-sortable-hoc 2** (MIT, https://github.com/clauderic/react-sortable-hoc): reordering audio tracks in the editor.
+
+= Default cover photo =
+* Photo by Ron Lach on Pexels (https://www.pexels.com/photo/10676939/), free to use under the Pexels license (https://www.pexels.com/license/). Bundled in `build/images`.
 
 
 = Feedback =
@@ -143,14 +175,22 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 5. Advanced Configuration
 6. Default Theme
 7. Slider Theme
-8. One Haash Theme
-9. Wooden Theme
-10. Lite Theme
-11. Card Theme
-12. ShortCode Generator
+8. ShortCode Generator
 
 
 == Changelog ==
+
+= 1.6.7 - 15 Dec, 2026 =
+* **Security:** Block style values are checked before they are used in CSS. The shortcode shows only published Audio Player posts, and private ones only to users who can read them.
+* **Privacy:** The default cover photo, the dashboard images and the opt-in screen images are bundled. The dashboard makes no request to bPlugins or Google Fonts, and demos open only when clicked.
+* **Fix:** The free version has no Pro-only code: it always shows all player elements and uses its own fixed values for Pro style settings. Pro notes name what Pro adds.
+* **Fix:** No JavaScript error when the time display is hidden, and the saved-URL check changes only Audio Player blocks. The Slider theme fits narrow players, the upload button icons show in the editor, and other blocks can be added to an Audio Player post.
+* **New:** Prefixed shortcode `[bpmp_audio_player id="123"]`. `[audio_player]` keeps working.
+* **Update:** Freemius Lite SDK 2.3.2 (the opt-in is asked once after a single activation), Swiper 14.5.0, React Router 7.18.7 and Immer 11.2.14. Requires PHP 7.4.
+* **Removed:** The Black Friday page and the promotion banner.
+
+= 1.6.6 - 2 Dec, 2026 =
+* **Tweak:** Black Friday sale page and promotion banner (removed in 1.6.7).
 
 = 1.6.5 - 19 Nov, 2026 =
 * **Fix:** Audio Player posts now always open in the block editor, even when the Classic Editor plugin is active, so the player block and its settings load correctly.
@@ -166,7 +206,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 = 1.6.0 - 04 June, 2026 =
 * **New:** Added uninstall data cleanup settings to wipe database configs and post type records on delete.
-* **Improved:** Unlocked previously locked pro fields in the Gutenberg editor and introduced a clean, non-intrusive notices UI to display premium feature requirements.
+* **Improved:** Removed the locked Pro fields from the Gutenberg editor; short notes now say what the Pro version adds.
 * **Updated:** Redesigned the shortcode copy-to-clipboard UI column in the audio player block CPT admin table for a better user experience.
 * **Updated:** Streamlined editor Settings controls for free users, focusing on Default and Slider theme controls.
 * **Updated:** Removed Pro-only theme styling and assets to reduce package footprint.

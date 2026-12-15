@@ -7,7 +7,8 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { downloadIcon } from '../../../../utils/icons';
 import { sanitizeUrl } from '../../../../utils/sanitizeUrl';
 
-const defaultImg = "https://i.ibb.co.com/VtxvQ2s/pexels-ron-lach-10676939.jpg";
+// Default cover photo is bundled with the plugin, so nothing is loaded from other servers.
+import defaultImg from '../../../../images/default-cover.jpg';
 
 const SwiperSlider = forwardRef(({ playTrack, attributes }, ref) => {
   const { audioProperties, elements = {} } = attributes;
@@ -43,6 +44,9 @@ const SwiperSlider = forwardRef(({ playTrack, attributes }, ref) => {
       }}
       spaceBetween={50}
       slidesPerView={3}
+      // In narrow players (under 400px) a 50px gap leaves almost no room for the covers.
+      breakpointsBase='container'
+      breakpoints={{ 0: { spaceBetween: 15 }, 400: { spaceBetween: 50 } }}
     >
       {audioProperties.map((music, index) => (
         <SwiperSlide key={index}>

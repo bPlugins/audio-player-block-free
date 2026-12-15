@@ -3,9 +3,9 @@
 ![Audio Player Banner](https://ps.w.org/audio-player-block/assets/banner-772x250.png)
 
 [![WordPress Support](https://img.shields.io/badge/WordPress-6.5+-blue.svg?style=flat-square&logo=wordpress)](https://wordpress.org/plugins/audio-player-block/)
-[![PHP Support](https://img.shields.io/badge/PHP-7.1+-777bb4.svg?style=flat-square&logo=php)](https://wordpress.org/plugins/audio-player-block/)
+[![PHP Support](https://img.shields.io/badge/PHP-7.4+-777bb4.svg?style=flat-square&logo=php)](https://wordpress.org/plugins/audio-player-block/)
 [![GPLv3 License](https://img.shields.io/badge/License-GPLv3-green.svg?style=flat-square)](https://wordpress.org/plugins/audio-player-block/)
-[![Stable Version](https://img.shields.io/badge/Version-1.6.6-blue.svg?style=flat-square)](https://wordpress.org/plugins/audio-player-block/)
+[![Stable Version](https://img.shields.io/badge/Version-1.6.7-blue.svg?style=flat-square)](https://wordpress.org/plugins/audio-player-block/)
 
 **Audio Player Block** is a lightweight, high-performance, and fully responsive Gutenberg block and shortcode plugin for WordPress. It allows your website visitors to listen to music and customize audio players seamlessly in your posts or pages.
 
@@ -23,12 +23,12 @@ Everything you need to add a beautiful audio player to your website:
 - **Universal Shortcode API:** Embed audio players anywhere on your site using simple shortcodes.
 
 ### 👑 Premium Power (Pro)
-Unlock advanced styling and layout control:
+Audio Player Block Pro is a separate plugin. It adds:
 - **Customize 6 Different Themes:** Toggle between 6 beautiful built-in player layouts/themes (Default, Slider, OneHaash, Wooden, Card, and Lite).
 - **Auto Play & Loop Modes:** Automatically start the next track on track completion, or loop the current track continuously.
 - **Advanced Navigation & Playback Controls:** Enable or disable prev/next navigation, a custom stop button, forward/backward buttons, and playback speed adjustment options.
 - **Time Display & Seek Slider:** Show/hide current and total playback time, and style the seek range slider (height, radius, thumb width, colors, outline, shadow).
-- **Download Option:** Allow visitors to download audio files directly from the player.
+- **Download Button Visibility:** Show or hide the download button (the free version always shows it).
 - **Waveform Customization:** Customize the base and light colors of the audio waveform.
 - **Playlist Customization:** Style the playlist layout with custom padding, borders, radius, and active item colors.
 
@@ -55,9 +55,9 @@ To separate configurations cleanly, the plugin registers a custom post type:
 
 Embed any saved Audio Player configuration anywhere on your site:
 ```markdown
-[audio_player id="123"]
+[bpmp_audio_player id="123"]
 ```
-*Code Reference:* Defined in [Shortcode.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/audio-player-block/includes/ShortCode.php).
+The older `[audio_player id="123"]` keeps working. *Code Reference:* [includes/ShortCode.php](includes/ShortCode.php).
 
 ---
 
@@ -82,13 +82,13 @@ Embed any saved Audio Player configuration anywhere on your site:
   - **`/bplugins-admin`**: React components and layouts for the backend plugin settings page.
   - **`/utils`**: Common helper functions and icons.
 - **`/includes`**: Core PHP controllers, namespace loaders, and class managers.
-  - [core.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/audio-player-block/includes/core.php): Main plugin bootstrapper and loader.
-  - [Init.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/audio-player-block/includes/Init.php): Registers block types and custom post types.
-  - [AdminMenu.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/audio-player-block/includes/AdminMenu.php): Creates submenu page for Help & Demos and renders the settings dashboard wrapper.
-  - [Enqueue.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/audio-player-block/includes/Enqueue.php): Enqueues editor blocks scripts, styling, and dashboard assets.
-  - [ShortCode.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/audio-player-block/includes/ShortCode.php): Handles shortcode rendering.
-  - [CustomColumn.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/audio-player-block/includes/CustomColumn.php): Appends a quick copy-to-clipboard shortcode column in the Audio Player CPT admin table.
-  - [RestAPI.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/audio-player-block/includes/RestAPI.php): Processes backend AJAX settings requests securely.
+  - [core.php](includes/core.php): Main plugin bootstrapper and loader.
+  - [Init.php](includes/Init.php): Registers block types and custom post types.
+  - [AdminMenu.php](includes/AdminMenu.php): Creates submenu page for Help & Demos and renders the settings dashboard wrapper.
+  - [Enqueue.php](includes/Enqueue.php): Enqueues editor blocks scripts, styling, and dashboard assets.
+  - [ShortCode.php](includes/ShortCode.php): Handles shortcode rendering.
+  - [CustomColumn.php](includes/CustomColumn.php): Appends a quick copy-to-clipboard shortcode column in the Audio Player CPT admin table.
+  - [Ajax.php](includes/Ajax.php): Saves the "Delete data on uninstall" setting (nonce and capability checked).
 - **`/build`**: Compiled and bundled files (automatically generated via Webpack).
 - **`/languages`**: Translation files (`.pot`, `.po`, `.mo` and JS `.json`), regenerated on every build.
 - **`/scripts`**: Build helpers (not included in the release ZIP).
@@ -128,7 +128,7 @@ Individual steps, if you only need one of them:
 ### Data Flow & Lifecycle
 1. **Editor Side:** Block configurations are configured via React panels in `/src/Components` and stored as serialized block attribute comments in the post content database.
 2. **PHP Frontend Rendering:** When a shortcode or block renders, the server parses the attributes and outputs a DOM container with a `data-attributes` JSON string.
-3. **JS Initialization:** On DOMContentLoaded, the frontend script [view.js](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/audio-player-block/src/view.js) parses `data-attributes`, mounts the React component, and renders the player using the corresponding theme layout (Default, Slider, OneHaash, Wooden, Card, or Lite) within the container.
+3. **JS Initialization:** On DOMContentLoaded, the frontend script [view.js](src/view.js) parses `data-attributes`, mounts the React component, and renders the player using the Default or Slider theme layout within the container.
 
 ---
 *Developed with ❤️ by [bPlugins](https://bplugins.com)*

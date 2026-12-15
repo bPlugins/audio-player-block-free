@@ -1,13 +1,12 @@
 import { __ } from "@wordpress/i18n";
 import { PanelBody, SelectControl } from "@wordpress/components";
-import { PremiumBadge, PremiumPanel } from "../../../../../../bpl-tools/ProControls";
 import { Notice } from "../../../../../../bpl-tools/Components";
 import { themeSwitch } from "../../../../utils/functions";
 import { themeOptions } from "../../../../utils/options";
 import Item from "./Item";
 import ItemsPanel from "../../Panel/ItemsPanel/ItemsPanel";
 
-const General = ({ attributes, setAttributes, premiumProps, device, pricingURL }) => {
+const General = ({ attributes, setAttributes, premiumProps, device }) => {
   const { options = {} } = attributes || {};
   const { theme } = options;
 
@@ -28,7 +27,7 @@ const General = ({ attributes, setAttributes, premiumProps, device, pricingURL }
           }
         />
         <Notice status='premium' isIcon={true} className='mt10 mb20'>
-          {__('OneHaash, Wooden, Lite, and Card themes are available in the Pro version.', 'audio-player-block')}
+          {__('The Pro version adds the OneHaash, Wooden, Lite and Card themes, auto play, loop, and options to hide player elements. The free version always shows all player elements.', 'audio-player-block')}
         </Notice>
 
         <ItemsPanel
@@ -56,42 +55,6 @@ const General = ({ attributes, setAttributes, premiumProps, device, pricingURL }
         />
       </PanelBody>
 
-      <PanelBody
-        className="bPlPanelBody"
-        initialOpen={false}
-        title={<>
-          {__("Options", "audio-player-block")}
-          <PremiumBadge />
-        </>}
-      >
-        <PremiumPanel
-          title={__("Options", "audio-player-block")}
-          description={__(
-            "Auto Play, Loop, and Auto Height (for Lite theme) are available in the Pro version.",
-            "audio-player-block"
-          )}
-          pricingUrl={pricingURL}
-        />
-      </PanelBody>
-
-      <PanelBody
-        className="bPlPanelBody"
-        initialOpen={false}
-        title={<>
-          {__("Elements", "audio-player-block")}
-          <PremiumBadge />
-        </>}
-      >
-        <PremiumPanel
-          title={__("Elements", "audio-player-block")}
-          description={
-            theme === "slider"
-              ? __("Range Thumb, Navigation, Download Icon, Current Time & Total Time are available in the Pro version.", "audio-player-block")
-              : __("Navigation, Download Icon, Current Time & Total Time are available in the Pro version.", "audio-player-block")
-          }
-          pricingUrl={pricingURL}
-        />
-      </PanelBody>
     </>
   );
 };

@@ -1,6 +1,6 @@
 {
 	"name": "audio-player-block",
-	"version": "1.6.6",
+	"version": "1.6.7",
 	"description": "Listen music on the web.",
 	"scripts": {
 		"packages-update": "wp-scripts packages-update",
@@ -18,10 +18,10 @@
 	"author": "Md. Shamim Islam",
 	"license": "GPL-3.0-or-later",
 	"dependencies": {
-		"immer": "^10.1.1",
-		"react-router-dom": "^7.9.1",
+		"immer": "^11.2.14",
+		"react-router-dom": "^7.18.7",
 		"react-sortable-hoc": "^2.0.0",
-		"swiper": "^11.2.6"
+		"swiper": "^14.5.0"
 	},
 	"devDependencies": {
 		"@wordpress/scripts": "^30.24.0",

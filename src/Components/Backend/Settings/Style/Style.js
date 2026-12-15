@@ -5,7 +5,7 @@ import { ColorControl, ColorsControl, Device, Label, Typography, Notice } from "
 import { getByDevice, setByDevice } from "../../../../utils/functions";
 
 const Style = ({ attributes, setAttributes, device, updateObj }) => {
-  const { style = {}, options = {}, elements = {} } = attributes;
+  const { style = {}, options = {} } = attributes;
   const { height = {}, title = {}, artist = {}, thumbnail = {}, range = {}, controls = {}, time = {} } = style || {};
   const { theme } = options;
 
@@ -126,7 +126,7 @@ const Style = ({ attributes, setAttributes, device, updateObj }) => {
           activeClass="activeTab"
           tabs={[
             { name: "input", title: __("Input", "audio-player-block") },
-            ...(theme === "slider" && elements?.thumb
+            ...(theme === "slider"
               ? [{ name: "thumb", title: __("Thumb", "audio-player-block") }]
               : []),
           ]}
@@ -166,7 +166,7 @@ const Style = ({ attributes, setAttributes, device, updateObj }) => {
                 </>
               )}
 
-              {"thumb" === tab.name && theme === "slider" && elements?.thumb && (
+              {"thumb" === tab.name && theme === "slider" && (
                 <ColorControl
                   className="mt20"
                   label={__("Color", "audio-player-block")}

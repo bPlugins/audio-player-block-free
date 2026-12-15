@@ -1,16 +1,22 @@
 import generateCSS from '../../../../bpl-tools/Advanced/generateCSS';
 import { mobileBreakpoint, tabBreakpoint } from '../../../../bpl-tools/utils/data';
-import { getBorderBoxCSS, getBoxCSS, getColorsCSS, getMultiShadowCSS, getTypoCSS } from '../../../../bpl-tools/utils/getCSS';
+import { getColorsCSS, getTypoCSS } from '../../../../bpl-tools/utils/getCSS';
+import { sanitizeCSSValue } from '../../../../bpl-tools/utils/common';
 
 import { prefix } from '../../utils/data';
 import { getByDevice } from '../../utils/functions';
 
-const isValue = (property, val) => val ? `${property}: ${val};` : '';
+// Every value from the block settings is cleaned before it goes into the <style> tag.
+const css = (val, fallback = '') => sanitizeCSSValue(val) || fallback;
+const isValue = (property, val) => css(val) ? `${property}: ${css(val)};` : '';
 
 const Style = ({ attributes, id, isBackend = false }) => {
-	const { elements = {}, style = {}, advanced = {} } = attributes;
+	const { style = {}, advanced = {} } = attributes;
 	const { height = {}, title = {}, artist = {}, thumbnail = {}, range = {}, controls = {}, time = {} } = style;
 	const { input = {}, thumb = {} } = range;
+
+	// Border, radius, opacity, range height and the seek thumb size and shadow are Pro settings.
+	// The free version always uses its own fixed values for them.
 
 	const mainSl = `#${id}`;
 	const playerSl = `${mainSl} .${prefix}`;
@@ -28,11 +34,10 @@ const Style = ({ attributes, id, isBackend = false }) => {
 
 	const rangeWebkitThumbSl = `${progressSl}::-webkit-slider-thumb`;
 	const thumbCSS = `
-		width: ${thumb.width || '16px'};
-		background: ${thumb.color || '#EE714B'};
-		border-radius: ${thumb.radius || '50%'};
-		box-shadow: ${getMultiShadowCSS(thumb.shadow || [])};
-		outline: ${thumb.outline?.width} ${thumb.outline?.style} ${thumb.outline?.color};
+		width: 16px;
+		background: ${css(thumb.color, '#EE714B')};
+		border-radius: 50%;
+		outline: 4px solid white;
 	`;
 
 	return <style dangerouslySetInnerHTML={{
@@ -59,73 +64,65 @@ const Style = ({ attributes, id, isBackend = false }) => {
 		}
 		${artistSl}{
 			${getColorsCSS(artist.colors || {})}
-			opacity: ${artist.opacity || '1'};
 		}
 
 		${thumbnailSl}{
 			${isValue('width', thumbnail.width?.desktop)}
-			${getBorderBoxCSS(thumbnail.border || {})}
-			border-radius: ${getBoxCSS(thumbnail.radius || { top: '16px', right: '16px', bottom: '16px', left: '16px' })};
+			border-radius: 16px;
 		}
 		${thumbnailSl}.sliderThumb{
 			${isValue('height', thumbnail.sliderHeight?.desktop)}
 		}
 
 		${controlSl}{
-			width: ${controls.size || '45px'};
-			height: ${controls.size || '45px'};
+			width: ${css(controls.size, '45px')};
+			height: ${css(controls.size, '45px')};
 			${getColorsCSS(controls.colors || { color: '#a0a0a0' })}
-			padding: calc(${controls.size} * .25);
+			padding: calc(${css(controls.size, '45px')} * .25);
 		}
 
 		${controlSl}:hover{
 			${getColorsCSS(controls.hovColors || { color: '#9c9c9c', bg: '#d8d8d8' })}
-			${getBorderBoxCSS(controls.hovBorder || {})}
-		}
-
-		${controlSl}, ${playPauseSl}{
-			${getBorderBoxCSS(controls.border || {})}
 		}
 
 		${playPauseSl}{
-			width: ${controls.playPauseSize || '60px'};
-			height: ${controls.playPauseSize || '60px'};
+			width: ${css(controls.playPauseSize, '60px')};
+			height: ${css(controls.playPauseSize, '60px')};
 			${getColorsCSS(controls.playPauseColors || { color: '#fff', bg: '#000' })}
-			padding: calc(${controls.playPauseSize} * .25);
+			padding: calc(${css(controls.playPauseSize, '60px')} * .25);
 		}
 
 		${playPauseSl}.paused svg{
-			margin-left: calc(${controls.playPauseSize || '60px'} * .05);
-			margin-right: calc(-${controls.playPauseSize || '60px'} * .05);
+			margin-left: calc(${css(controls.playPauseSize, '60px')} * .05);
+			margin-right: calc(${css(controls.playPauseSize, '60px')} * -.05);
 		}
 
 		${playPauseSl}:hover{
 			${getColorsCSS(controls.playPauseHovColors || { color: '#fff', bg: '#222' })}
-			${getBorderBoxCSS(controls.hovBorder || {})}
 		}
 
 		${timeSl}{
 			${getColorsCSS(time.colors || { color: '#111', bg: '#0000' })}
-			${isValue('border-radius', time.radius)}
+			border-radius: 50px;
 		}
 
 		${progressSl}, ${progressFillSl}{
-			height: ${input.height || '4px'};
-			border-radius: ${getBoxCSS(input.radius || { top: '8px', right: '8px', bottom: '8px', left: '8px' })};
+			height: 4px;
+			border-radius: 8px;
 		}
 
 		${progressSl}{
-			width: ${input.width?.desktop || '100%'};
-			background: ${input.color || '#0003'};
+			width: ${css(input.width?.desktop, '100%')};
+			background: ${css(input.color, '#0003')};
 		}
 
 		${progressFillSl}{
-			background: ${input.progressColor || '#000'};
+			background: ${css(input.progressColor, '#000')};
 		}
 
-		${elements.thumb ? `${rangeWebkitThumbSl} {
+		${rangeWebkitThumbSl} {
 			${thumbCSS}
-		}` : ''};
+		}
 
 		${tabBreakpoint}{
 			${mainSl}{

@@ -8,17 +8,16 @@ import { TabPanel } from "@wordpress/components";
 
 import { getByDevice, setByDevice } from "../../../utils/functions";
 import { tabController, updateData } from "../../../../../bpl-tools/utils/functions";
-import { AdvertiseCard } from "../../../../../bpl-tools/ProControls";
+import ProCard from "./ProCard";
 import Advanced from "../../../../../bpl-tools/Advanced";
-import { withSelect } from '@wordpress/data';
-import { compose } from '@wordpress/compose';
 import { generalStyleTabs } from "../../../utils/options";
 import General from "./General/General";
 import Style from "./Style/Style";
 
-const Settings = ({ attributes, setAttributes, device, activeIndex, setActiveIndex, siteUrl }) => {
+const Settings = ({ attributes, setAttributes, device, activeIndex, setActiveIndex }) => {
   const { advanced = {} } = attributes;
-  const pricingURL = `${siteUrl}/wp-admin/edit.php?post_type=audio_player_block&page=bpmp_demo_page#/pricing`;
+  // Made by WordPress (admin_url) in includes/Init.php, so it also works when WordPress is in a sub-folder.
+  const pricingURL = window.bpmpEditorData?.pricingUrl || 'https://bplugins.com/products/audio-player-block/pricing/';
 
   const updateObj = (property, val, ...props) => {
     setAttributes({
@@ -69,18 +68,18 @@ const Settings = ({ attributes, setAttributes, device, activeIndex, setActiveInd
           )}
         </TabPanel>
 
-        <AdvertiseCard planLink={pricingURL || 'https://bplugins.com/products/audio-player-block/pricing'} />
+        <ProCard planLink={pricingURL} />
 
       </InspectorControls>
 
       <BlockControls>
         <AlignmentToolbar
-          label="Player Alignment"
+          label={__("Player Alignment", "audio-player-block")}
           value={getByDevice(attributes, "alignment", device)}
           onChange={(val) =>
             setByDevice(setAttributes, "alignment", device, val)
           }
-          describedBy={__("Player Alignment")}
+          describedBy={__("Player Alignment", "audio-player-block")}
           alignmentControls={[
             {
               title: __("Left", "audio-player-block"),
@@ -105,10 +104,4 @@ const Settings = ({ attributes, setAttributes, device, activeIndex, setActiveInd
   );
 };
 
-export default compose(
-  withSelect((select) => {
-    return {
-      siteUrl: select('core').getSite()?.url,
-    };
-  })
-)(Settings);
+export default Settings;

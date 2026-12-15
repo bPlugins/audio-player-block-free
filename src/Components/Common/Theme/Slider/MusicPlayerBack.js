@@ -131,19 +131,9 @@ const MusicPlayerBack = ({
         key={audioProperties[activeIndex]?.audio?.url}
         onEnded={() => {
           const audio = audioRef.current;
-      
-          if (options?.isLoop) {
-            audio.currentTime = 0;
-            audio.play();
-            setCurrentTime(0);
-            setIsPlaying(true);
-          } else if (options?.isAutoPlay) {
-            changeMusic("forward");
-          } else {
-            audio.currentTime = 0;
-            setCurrentTime(0);
-            setIsPlaying(false);
-          }
+          audio.currentTime = 0;
+          setCurrentTime(0);
+          setIsPlaying(false);
         }}
       >
         <source

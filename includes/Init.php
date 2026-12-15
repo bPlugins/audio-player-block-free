@@ -28,23 +28,31 @@ class Init {
     }
 
     public function sanitizeAudioUrlsInContent( $content ) {
-        if ( empty( $content ) || ! is_string( $content ) ) {
+        if ( empty( $content ) || ! is_string( $content ) || false === strpos( $content, 'wp:bpmp/mp3-player' ) ) {
             return $content;
         }
 
         // content_save_pre receives slashed content (quotes are escaped as \"),
         // so unslash before matching and re-slash the result before returning it -
         // otherwise the "url" pattern never lines up and nothing gets replaced.
+        // Only the attributes of this plugin's Audio Player blocks are checked; other blocks are left as they are.
         $sanitized = preg_replace_callback(
-            '/"url"\s*:\s*"([^"]+)"/i',
-            function( $matches ) {
-                $url = $matches[1];
-                // Browsers strip tab/newline/CR from anywhere in a URL before parsing
-                // its scheme, so check the cleaned value, not just the literal string.
-                if ( preg_match( '/^(javascript|data|vbscript):/i', trim( str_replace( array( "\t", "\n", "\r" ), '', $url ) ) ) ) {
-                    return '"url":""';
-                }
-                return '"url":"' . esc_url_raw( $url, array( 'http', 'https' ) ) . '"';
+            '/<!--\s+wp:bpmp\/mp3-player\s+(\{.*?\})\s+\/?-->/s',
+            function( $block ) {
+                $attributes = preg_replace_callback(
+                    '/"url"\s*:\s*"([^"]+)"/i',
+                    function( $matches ) {
+                        $url = $matches[1];
+                        // Browsers strip tab/newline/CR from anywhere in a URL before parsing
+                        // its scheme, so check the cleaned value, not just the literal string.
+                        if ( preg_match( '/^(javascript|data|vbscript):/i', trim( str_replace( array( "\t", "\n", "\r" ), '', $url ) ) ) ) {
+                            return '"url":""';
+                        }
+                        return '"url":"' . esc_url_raw( $url, array( 'http', 'https' ) ) . '"';
+                    },
+                    $block[1]
+                );
+                return str_replace( $block[1], $attributes, $block[0] );
             },
             wp_unslash( $content )
         );
@@ -53,7 +61,8 @@ class Init {
     }
 
     public function sanitizeRenderedBlockContent( $block_content, $block ) {
-        if ( empty( $block_content ) || ! is_string( $block_content ) ) {
+        // Only this plugin's Audio Player block; other blocks are left as they are.
+        if ( empty( $block_content ) || ! is_string( $block_content ) || ( $block['blockName'] ?? '' ) !== 'bpmp/mp3-player' ) {
             return $block_content;
         }
 
@@ -75,7 +84,19 @@ class Init {
     }
 
     function onInit(){
-        register_block_type(BPMP_DIR_PATH . '/build');
+        $block = register_block_type(BPMP_DIR_PATH . '/build');
+
+        // The block settings link to the plugin's own pricing page. WordPress makes the URL, so it also
+        // works when WordPress is installed in a sub-folder.
+        if ($block && ! empty($block->editor_script_handles[0])) {
+            wp_add_inline_script(
+                $block->editor_script_handles[0],
+                'window.bpmpEditorData = ' . wp_json_encode([
+                    'pricingUrl' => admin_url('edit.php?post_type=audio_player_block&page=bpmp_demo_page#/pricing'),
+                ]) . ';',
+                'before'
+            );
+        }
 
         register_post_type('audio_player_block', [
             'label' => __( 'Audio Player', 'audio-player-block' ),
@@ -83,18 +104,16 @@ class Init {
                 'add_new' => _x( 'Add New', 'audio_player_block', 'audio-player-block' ),
                 'add_new_item' => __( 'Add New Player', 'audio-player-block' ),
                 'edit_item' => __( 'Edit Player', 'audio-player-block' ),
-                'not_found' => __( 'There was no player please add one', 'audio-player-block' )
+                'not_found' => __( 'There was no player please add one', 'audio-player-block' ),
+                'item_published' => __( 'Audio Player published.', 'audio-player-block' ),
+                'item_updated' => __( 'Audio Player updated.', 'audio-player-block' ),
             ],
             'show_in_rest' => true,
             'public' => true,
             'publicly_queryable' => false,
             'menu_icon' => 'dashicons-format-audio',
-            'item_published' => 'Audio Player Block Published',
-            'item_updated' => 'Audio Player Block Updated',
             'template' => [['bpmp/mp3-player']],
-            'template_lock' => 'all',
         ]);
-        
     }
 
 }

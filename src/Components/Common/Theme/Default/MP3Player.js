@@ -1,7 +1,7 @@
-const defaultCoverImg = 'https://i.ibb.co.com/VtxvQ2s/pexels-ron-lach-10676939.jpg';
+// Default cover photo is bundled with the plugin, so nothing is loaded from other servers.
+import defaultCoverImg from '../../../../images/default-cover.jpg';
 
-const MP3Player = (selector, songs = [], options = {}, onIndexChange) => {
-	const { isAutoPlay = false, isLoop = false } = options;
+const MP3Player = (selector, songs = [], onIndexChange) => {
 	const element = typeof selector == 'string' ? document.querySelector(selector) : selector;
 
 	const cover = element.querySelector('#cover');
@@ -21,13 +21,15 @@ const MP3Player = (selector, songs = [], options = {}, onIndexChange) => {
 	const loadSong = (song) => {
 		cover.src = song.cover?.url || defaultCoverImg;
 		disc.src = song.audio?.url;
-		disc.loop = isLoop;
 		title.textContent = song.title;
 		artist.textContent = song.artist;
 
-		disc.addEventListener('loadedmetadata', function () {
-			duration.innerHTML = toHHMMSS(disc.duration);
-		});
+		// The total time element is optional (Elements > Total Time).
+		disc.onloadedmetadata = () => {
+			if (duration) {
+				duration.textContent = toHHMMSS(disc.duration);
+			}
+		};
 	};
 	loadSong(songs[songIndex]);
 
@@ -99,7 +101,9 @@ const MP3Player = (selector, songs = [], options = {}, onIndexChange) => {
 	// Reset the progress
 	function resetProgress() {
 		progress.style.width = 0 + '%';
-		timer.textContent = '0:00';
+		if (timer) {
+			timer.textContent = '0:00';
+		}
 	}
 
 	// Go to previous song
@@ -155,16 +159,9 @@ const MP3Player = (selector, songs = [], options = {}, onIndexChange) => {
 	disc.addEventListener('pause', updatePlayPauseIcon);
 	disc.addEventListener('timeupdate', updateProgress);
 	disc.addEventListener('ended', () => {
-		if (isLoop) {
-			disc.currentTime = 0;
-			disc.play();
-		} else if (isAutoPlay) {
-			gotoNextSong(true);
-		} else {
-			disc.currentTime = 0;
-			resetProgress();
-			updatePlayPauseIcon();
-		}
+		disc.currentTime = 0;
+		resetProgress();
+		updatePlayPauseIcon();
 	});
 
 	// Go to next song when next button clicked
