@@ -224,7 +224,7 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
-			version: '1.6.7 - 15 Dec, 2026',
+			version: '1.6.7 - 17 Dec, 2026',
 			type: 'fix',
 			list: [
 				'<strong>Security:</strong> Block style values and Custom CSS are checked before they are used in CSS. The shortcode shows only published Audio Player posts, and private ones only to users who can read them.',

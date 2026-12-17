@@ -180,7 +180,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
-= 1.6.7 - 15 Dec, 2026 =
+= 1.6.7 - 17 Dec, 2026 =
 * **Security:** Block style values and Custom CSS are checked before they are used in CSS. The shortcode shows only published Audio Player posts, and private ones only to users who can read them.
 * **Privacy:** The default cover image (now made by bPlugins), the dashboard images and the opt-in screen images are bundled. The dashboard makes no request to bPlugins or Google Fonts, and demos open only when clicked.
 * **Fix:** The free version has no Pro-only code: it always shows all player elements and uses its own fixed values for Pro style settings. Pro notes name what Pro adds.
