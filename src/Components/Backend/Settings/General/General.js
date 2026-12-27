@@ -1,6 +1,6 @@
 import { __ } from "@wordpress/i18n";
 import { PanelBody, SelectControl } from "@wordpress/components";
-import { Notice } from "../../../../../../bpl-tools/Components";
+import Notice from "../../../../../../bpl-tools/Components/Notice";
 import { themeSwitch } from "../../../../utils/functions";
 import { themeOptions } from "../../../../utils/options";
 import Item from "./Item";

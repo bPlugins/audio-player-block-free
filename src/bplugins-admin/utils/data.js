@@ -193,7 +193,7 @@ export const welcomeInfo = (adminUrl) => ({
 					{
 						num: 3,
 						title: 'Copy & Paste Shortcode',
-						body: 'Copy the generated shortcode (e.g. <code>[audio_player id="123"]</code>) from the player editor screen or list, and paste it into any post, page, or widget.'
+						body: 'Copy the generated shortcode (e.g. <code>[bpmp_audio_player id="123"]</code>) from the player editor screen or list, and paste it into any post, page, or widget.'
 					}
 				]
 			},
@@ -216,13 +216,23 @@ export const welcomeInfo = (adminUrl) => ({
 					{
 						num: 3,
 						title: 'Embed Shortcode',
-						body: 'Paste the generated shortcode (e.g. <code>[audio_player id="123"]</code>) into the Shortcode widget content settings, and then update/publish the page.'
+						body: 'Paste the generated shortcode (e.g. <code>[bpmp_audio_player id="123"]</code>) into the Shortcode widget content settings, and then update/publish the page.'
 					}
 				]
 			}
 		]
 	},
 	changelogs: [
+		{
+			version: '1.6.8 - 27 Dec, 2026',
+			type: 'fix',
+			list: [
+				'<strong>Security:</strong> Block settings accept only plain style values, so a block cannot style the rest of the page.',
+				'<strong>Fix:</strong> The block opens in the Widgets screen and the Customizer.',
+				'<strong>Tweak:</strong> The admin shows the shortcode as <code>[bpmp_audio_player]</code>. <code>[audio_player]</code> keeps working.',
+				'<strong>Update:</strong> React Router 7.18.8 and Immer 11.2.26. Freemius account data is cleaned before it is saved.'
+			]
+		},
 		{
 			version: '1.6.7 - 17 Dec, 2026',
 			type: 'fix',

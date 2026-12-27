@@ -8,10 +8,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Shortcode {
     function __construct() {
-        add_shortcode( 'audio_player', [ $this, 'bpmp_audio_player_block_shortcode' ] );
-
-        // The same player under a name that carries the plugin prefix. Use it when another plugin also uses [audio_player].
+        // The shortcode shown in the admin.
         add_shortcode( 'bpmp_audio_player', [ $this, 'bpmp_audio_player_block_shortcode' ] );
+
+        // The older name without the plugin prefix is kept for back-compat: existing posts use it, and renaming it would break them.
+        add_shortcode( 'audio_player', [ $this, 'bpmp_audio_player_block_shortcode' ] );
     }
 
     function bpmp_audio_player_block_shortcode( $atts ) {

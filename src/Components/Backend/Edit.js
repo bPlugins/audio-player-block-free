@@ -16,7 +16,7 @@ const Edit = (props) => {
 
   const id = `${prefix}-${clientId}`;
 
-  const shortcode = `[audio_player id=${currentPostId}]`;
+  const shortcode = `[bpmp_audio_player id=${currentPostId}]`;
 
   return (
     <>
@@ -51,12 +51,13 @@ const Edit = (props) => {
 };
 
 export default withSelect((select) => {
-  const { getDeviceType } = select("core/editor");
-  const currentPostId = select('core/editor').getCurrentPostId();
-  const CPTType = select('core/editor').getCurrentPostType?.();
+  // The Widgets screen and the Customizer have no post editor, so its store can be missing there.
+  const editor = select("core/editor");
+  const currentPostId = editor?.getCurrentPostId?.();
+  const CPTType = editor?.getCurrentPostType?.();
 
   return {
-    device: getDeviceType()?.toLowerCase(),
+    device: (editor?.getDeviceType?.() || "Desktop").toLowerCase(),
     currentPostId,
     CPTType
   };

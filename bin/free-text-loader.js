@@ -12,6 +12,8 @@ const REPLACEMENTS = [
   // Background: the video background type is a Pro feature, so the free copy never offers it.
   ["enabled, isPremium }) =>", "enabled }) =>"],
   ["isVideo={isPremium}", "isVideo={false}"],
+  // The Widgets screen and the Customizer have no post editor store; the settings then show the desktop values.
+  ["const { getDeviceType } = select('core/editor');", "const getDeviceType = () => select('core/editor')?.getDeviceType?.() || 'Desktop';"],
 ];
 
 module.exports = function freeTextLoader(source) {

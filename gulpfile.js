@@ -15,6 +15,7 @@ function bundle() {
       "!package-lock.json",
       "!webpack.config.js",
       "!babel.config.js",
+      "!phpcs.xml.dist",
       "!bin/**",
       "!.gitignore",
       "!.eslintrc.js",

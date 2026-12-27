@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, audio player block, mp3 player, Gutenberg block
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.6.7
+Stable tag: 1.6.8
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -27,7 +27,7 @@ A block for embedding a beautiful audio player on the WordPress website. It supp
 - **Prev/Next Navigation, Time Display and Download Button**: Move between tracks, see the current and total time, and let visitors download the audio file.
 - **Player Customization (Width, Height & Styles)**: Adjust the player’s width and height, and style it with custom colors, backgrounds, hover effects, and other design settings to match your website.
 - **Smart Audio Play / Pause Control**: In the Default theme, starting a player pauses the other players on the page; click again to pause the current audio.
-- **Shortcode Integration**: Show a saved player anywhere with `[audio_player id="123"]`. The same player also answers to `[bpmp_audio_player id="123"]`, which is useful when another plugin uses the name `[audio_player]`.
+- **Shortcode Integration**: Show a saved player anywhere with `[bpmp_audio_player id="123"]`. The older name `[audio_player id="123"]` keeps working.
 
 = Pro Features =
 Audio Player Block Pro is a separate plugin. It adds:
@@ -59,13 +59,13 @@ Audio Player Block Pro is a separate plugin. It adds:
 
 == Source Code ==
 
-The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is on GitHub: https://github.com/bPlugins/audio-player-block-free (release tag `v1.6.7`: https://github.com/bPlugins/audio-player-block-free/releases/tag/v1.6.7). You can report bugs and contribute there too.
+The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is on GitHub: https://github.com/bPlugins/audio-player-block-free (release tag `v1.6.8`: https://github.com/bPlugins/audio-player-block-free/releases/tag/v1.6.8). You can report bugs and contribute there too.
 
 How to build it:
 
 1. The plugin uses the shared library bpl-tools 2.3.0 (GPL-2.0-or-later, https://github.com/bPlugins/bpl-tools/tree/v2.3.0) for its editor controls and admin dashboard. Place it in `wp-content/plugins/bpl-tools`, next to this plugin (`wp-content/plugins/audio-player-block`).
 2. In the plugin folder run `npm ci`, then `npm run build`. This compiles `src/` into `build/` and makes the zip.
-3. `vendor/freemius-lite` is the Freemius Lite SDK 2.3.2. Its source code, including the uncompiled opt-in screen, is on GitHub: https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.2
+3. `vendor/freemius-lite` is the Freemius Lite SDK 2.3.2. Its source code, including the uncompiled opt-in screen, is on GitHub: https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.2. One file differs: `inc/FreemiusAdmin.php` cleans account data by field before it is saved (marked "bPlugins change").
 
 == External Services ==
 
@@ -179,6 +179,12 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.6.8 - 27 Dec, 2026 =
+* **Security:** Block settings accept only plain style values, so a block cannot style the rest of the page.
+* **Fix:** The block opens in the Widgets screen and the Customizer.
+* **Tweak:** The admin shows the shortcode as `[bpmp_audio_player]`. `[audio_player]` keeps working.
+* **Update:** React Router 7.18.8 and Immer 11.2.26. Freemius account data is cleaned before it is saved.
 
 = 1.6.7 - 17 Dec, 2026 =
 * **Security:** Block style values and Custom CSS are checked before they are used in CSS. The shortcode shows only published Audio Player posts, and private ones only to users who can read them.

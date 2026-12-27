@@ -1,7 +1,15 @@
 import { __ } from "@wordpress/i18n";
 import { TabPanel, PanelBody, __experimentalUnitControl as UnitControl, PanelRow } from "@wordpress/components";
 import { pxUnit, perUnit, emUnit, remUnit } from "../../../../../../bpl-tools/utils/options";
-import { ColorControl, ColorsControl, Device, Label, Typography, Notice } from "../../../../../../bpl-tools/Components";
+// Each control is imported from its own file: the Components index also loads controls this plugin does not use,
+// and those need packages that are not in package.json.
+import "../../../../../../bpl-tools/Components/style.scss";
+import { ColorControl } from "../../../../../../bpl-tools/Components/ColorControl/ColorControl";
+import ColorsControl from "../../../../../../bpl-tools/Components/ColorsControl/ColorsControl";
+import Device from "../../../../../../bpl-tools/Components/Device/Device";
+import Label from "../../../../../../bpl-tools/Components/Label/Label";
+import Typography from "../../../../../../bpl-tools/Components/Typography/Typography";
+import Notice from "../../../../../../bpl-tools/Components/Notice";
 import { getByDevice, setByDevice } from "../../../../utils/functions";
 
 const Style = ({ attributes, setAttributes, device, updateObj }) => {

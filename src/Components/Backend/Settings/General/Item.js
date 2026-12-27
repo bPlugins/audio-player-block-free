@@ -1,7 +1,8 @@
 import { PanelRow, TextControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
 import { produce } from "immer";
-import { InlineDetailMediaUpload, Label } from "../../../../../../bpl-tools/Components";
+import { InlineDetailMediaUpload } from "../../../../../../bpl-tools/Components/MediaControl/MediaControl";
+import Label from "../../../../../../bpl-tools/Components/Label/Label";
 
 const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false }) => {
   const items = attributes[arrKey];

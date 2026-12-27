@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Audio Player Block – Advanced Block for Embedding Audio Files 1.6.7\n"
+"Project-Id-Version: Audio Player Block – Advanced Block for Embedding Audio Files 1.6.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/audio-player-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T02:18:45+00:00\n"
+"POT-Creation-Date: 2026-12-27T05:53:50+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: audio-player-block\n"
@@ -104,7 +104,7 @@ msgstr ""
 msgid "Audio Player updated."
 msgstr ""
 
-#: includes/ShortCode.php:22
+#: includes/ShortCode.php:23
 msgid "Error: Missing Audio Player ID."
 msgstr ""
 
@@ -1458,6 +1458,51 @@ msgid "Advanced"
 msgstr ""
 
 #: build/index.js:1
+msgid "Title:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Artist:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Audio File:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enter Audio URL"
+msgstr ""
+
+#: build/index.js:1
+msgid "Cover Photo:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enter Cover Image URL"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Add New %s"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add or Remove Audios"
+msgstr ""
+
+#: build/index.js:1
+msgid "Select Theme"
+msgstr ""
+
+#: build/index.js:1
+msgid "Some settings will change when you change the theme."
+msgstr ""
+
+#: build/index.js:1
+msgid "The Pro version adds the OneHaash, Wooden, Lite and Card themes, auto play, loop, and options to hide player elements. The free version always shows all player elements."
+msgstr ""
+
+#: build/index.js:1
 msgid "Colors:"
 msgstr ""
 
@@ -1559,51 +1604,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Letter Spacing:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Title:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Artist:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Audio File:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Enter Audio URL"
-msgstr ""
-
-#: build/index.js:1
-msgid "Cover Photo:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Enter Cover Image URL"
-msgstr ""
-
-#: build/index.js:1
-#, js-format
-msgid "Add New %s"
-msgstr ""
-
-#: build/index.js:1
-msgid "Add or Remove Audios"
-msgstr ""
-
-#: build/index.js:1
-msgid "Select Theme"
-msgstr ""
-
-#: build/index.js:1
-msgid "Some settings will change when you change the theme."
-msgstr ""
-
-#: build/index.js:1
-msgid "The Pro version adds the OneHaash, Wooden, Lite and Card themes, auto play, loop, and options to hide player elements. The free version always shows all player elements."
 msgstr ""
 
 #: build/index.js:1

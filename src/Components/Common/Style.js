@@ -5,17 +5,10 @@ import { sanitizeCSSValue } from '../../../../bpl-tools/utils/common';
 
 import { prefix } from '../../utils/data';
 import { getByDevice } from '../../utils/functions';
+import cleanAdvanced from '../../utils/cleanAdvanced';
 
 // Every value from the block settings is cleaned before it goes into the <style> tag.
 const css = (val, fallback = '') => sanitizeCSSValue(val) || fallback;
-// The Custom CSS of the block is cleaned before it goes into the <style> tag: no tags, no @import,
-// no script-like values and no remote url().
-const safeCustomCSS = (v) => String(v || '')
-	.replace(/<[^>]*>?/g, '')
-	.replace(/@import[^;]*;?/gi, '')
-	.replace(/expression\s*\(|javascript:|behavior\s*:|-moz-binding/gi, '')
-	.replace(/url\s*\(\s*(['"]?)(?!data:image\/(?:png|jpe?g|gif|webp))[^)]*\)/gi, 'none');
-
 const isValue = (property, val) => css(val) ? `${property}: ${css(val)};` : '';
 
 const Style = ({ attributes, id, isBackend = false }) => {
@@ -57,7 +50,7 @@ const Style = ({ attributes, id, isBackend = false }) => {
 		${getTypoCSS(artistSl, artist.typo || { fontSize: { desktop: '18px' } })?.styles}
 		${getTypoCSS(timeSl, time.typo || { fontSize: { desktop: '22px' } })?.styles}
 		
-		${generateCSS(id, { ...advanced, css: safeCustomCSS(advanced?.css) }, isBackend)}
+		${generateCSS(id, cleanAdvanced(advanced), isBackend)}
 
 		${mainSl}{
 			${isValue('text-align', getByDevice(attributes, 'alignment', 'desktop'))}

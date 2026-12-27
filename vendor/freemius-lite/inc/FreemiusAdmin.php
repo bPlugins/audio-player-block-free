@@ -129,10 +129,11 @@ if (!class_exists('Freemius_Lite')) {
 			if (isset($result->data->permissions)) {
 				$p = $result->data->permissions;
 				$fs_accounts['plugin_data'][$config->slug] = [
-					'is_user_tracking_allowed' => $p->user,
-					'is_site_tracking_allowed' => $p->site,
-					'is_events_tracking_allowed' => $p->site,
-					'is_extensions_tracking_allowed' => $p->extensions,
+					// bPlugins change: the API answer is stored as plain yes/no values.
+					'is_user_tracking_allowed' => !empty($p->user),
+					'is_site_tracking_allowed' => !empty($p->site),
+					'is_events_tracking_allowed' => !empty($p->site),
+					'is_extensions_tracking_allowed' => !empty($p->extensions),
 				];
 				update_option('fs_lite_accounts', $fs_accounts, false);
 				return ['success' => true, 'data' => $fs_accounts];
@@ -281,8 +282,8 @@ if (!class_exists('FreemiusLiteAdmin')) {
 
 					if (!empty($info['user_id'])) {
 						$api = new Freemius_Lite('user', (int) $info['user_id'], $info['user_public_key'] ?? '', $info['user_secret_key'] ?? '');
-						$site = (object) $this->post_array('site');
-						$a = $this->accounts((int) $info['user_id'], (array) $api->fs_api(''), $site);
+						$site = (object) $this->clean_account($this->post_array('site'));
+						$a = $this->accounts((int) $info['user_id'], $this->clean_account((array) $api->fs_api('')), $site);
 						unset($a['admin_notices'][$this->config->slug]['activation_pending']);
 					} elseif ($notice && isset($info['pending_activation'])) {
 						if (isset($notice['activation_pending']['message'])) {
@@ -521,6 +522,35 @@ if (!class_exists('FreemiusLiteAdmin')) {
 		private function post_array(string $k): array
 		{
 			return (isset($_POST[$k]) && is_array($_POST[$k])) ? map_deep(wp_unslash($_POST[$k]), 'sanitize_text_field') : [];
+		}
+
+		/**
+		 * bPlugins change: cleans account data (the user from the Freemius API, the site from the opt-in screen)
+		 * by field before it is stored.
+		 */
+		private function clean_account(array $data): array
+		{
+			$clean = [];
+			foreach ($data as $k => $v) {
+				$k = is_int($k) ? $k : preg_replace('/[^A-Za-z0-9_\-]/', '', (string) $k);
+				if (is_array($v)) {
+					$clean[$k] = $this->clean_account($v);
+				} elseif (is_object($v)) {
+					$clean[$k] = (object) $this->clean_account(get_object_vars($v));
+				} elseif (is_string($v)) {
+					if ('email' === $k) {
+						$clean[$k] = sanitize_email($v);
+					} elseif (in_array($k, ['public_key', 'secret_key'], true)) {
+						// Keys contain punctuation that text cleaning would change, so only visible ASCII is kept.
+						$clean[$k] = preg_replace('/[^\x21-\x7E]/', '', $v);
+					} else {
+						$clean[$k] = sanitize_text_field($v);
+					}
+				} elseif (is_scalar($v) || null === $v) {
+					$clean[$k] = $v;
+				}
+			}
+			return $clean;
 		}
 
 		/**

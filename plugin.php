@@ -4,7 +4,7 @@
  * Plugin Name: Audio Player Block – Advanced Block for Embedding Audio Files
  * Plugin URI: https://bplugins.com/products/audio-player-block/
  * Description: Listen Music on the Web.
- * Version: 1.6.7
+ * Version: 1.6.8
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -21,7 +21,7 @@ if (!defined('ABSPATH')) {
 if (function_exists('bpmp_fs')) {
 	bpmp_fs()->set_basename( false, __FILE__ );
 } else {
-	define('BPMP_VERSION', '1.6.7');
+	define('BPMP_VERSION', '1.6.8');
 	define('BPMP_DIR_URL', plugin_dir_url(__FILE__));
 	define('BPMP_DIR_PATH', plugin_dir_path(__FILE__));
 

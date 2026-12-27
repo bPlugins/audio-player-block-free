@@ -1,6 +1,7 @@
 const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 const ESLintPlugin = require('eslint-webpack-plugin');
 const path = require('path');
+const DropUnusedSharedCss = require('./bin/drop-unused-shared-css.js');
 
 const plugins = defaultConfig.plugins.filter((p) => !(p.constructor && p.constructor.name === 'RtlCssPlugin'));
 
@@ -66,8 +67,16 @@ const freeTextRule = {
 	use: [require.resolve('./bin/free-text-loader.js')],
 };
 
+// Imports in the bpl-tools files are taken from this plugin's node_modules, so the build holds the library versions
+// of package.json and not other copies that a developer may have installed inside bpl-tools.
+const sharedResolve = {
+	...defaultConfig.resolve,
+	modules: [path.resolve(__dirname, 'node_modules'), 'node_modules'],
+};
+
 module.exports = {
 	...defaultConfig,
+	resolve: sharedResolve,
 	module: {
 		...defaultConfig.module,
 		rules: [freeTextRule, ...defaultConfig.module.rules],
@@ -81,7 +90,8 @@ module.exports = {
 		...plugins,
 		new ESLintPlugin(),
 		new StripRemoteFontImports(),
-		new ScopeSharedEditorCss()
+		new ScopeSharedEditorCss(),
+		new DropUnusedSharedCss({ 'index.css': 'index.js', 'admin-dashboard.css': 'admin-dashboard.js' })
 	],
 
 	optimization: {}
