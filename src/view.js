@@ -3,9 +3,10 @@ import './style.scss';
 import Theme from './Components/Common/Theme';
 import Style from './Components/Common/Style';
 
-// The id is used in the player's CSS selectors, so an id that is not a plain name is replaced.
+// The id becomes a CSS selector, so the player keeps only the id that render.php gives it, and only if no
+// other element has it. Any other id (such as one typed into the page) could match the theme's own elements.
 const ensureSafeId = (el, index) => {
-  if (!/^[A-Za-z][\w-]*$/.test(el.id)) {
+  if (!/^bpmpMP3Player-\d+$/.test(el.id) || document.querySelectorAll(`#${el.id}`).length !== 1) {
     el.id = `bpmpMP3Player-view-${index}`;
   }
 };
